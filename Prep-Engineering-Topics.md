@@ -18,7 +18,7 @@ _**Problem-Solving Process**_
 4. Implement and follow up on the solution
 
 
-_**How to Think Like a Programmer **_
+_**How to Think Like a Programmer**_
 
 1. See problems and challenges as opportunities to learn and get better
 2. Learn to deal with problem, the rational way
