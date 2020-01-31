@@ -1,4 +1,4 @@
-**# User Authentication and Authorization in modern Web Development**
+# User Authentication and Authorization in modern Web Development
 
 Generally speaking, the term authentication refers to any process of verification that someone, be it a human being or an automated system, is who (or what) it claims to be. This is also true within the context of the World Wide Web (WWW), where that same word is mostly used to denote any technique used by a website or service to collect a set of login info from a user agent, typically a web browser, and authenticate them using a membership and/or identity service.
 
@@ -57,8 +57,7 @@ Codes operated by substituting according to a large codebook which linked a rand
 **# The general HTTP authentication framework**
 RFC 7235 defines the HTTP authentication framework which can be used by a server to challenge a client request and by a client to provide authentication information. The challenge and response flow works like this: The server responds to a client with a 401 (Unauthorized) response status and provides information on how to authorize with a WWW-Authenticate response header containing at least one challenge. A client that wants to authenticate itself with a server can then do so by including an Authorization request header field with the credentials. Usually a client will present a password prompt to the user and will then issue the request including the correct Authorization header.
 
-https://docs.microsoft.com/en-us/aspnet/web-api/overview/security/basic-authentication/_static/image1.png
-
+![](https://docs.microsoft.com/en-us/aspnet/web-api/overview/security/basic-authentication/_static/image1.png)
 
 
 **# Top 6 Secure Web Application Authentication Best Practices:-**
