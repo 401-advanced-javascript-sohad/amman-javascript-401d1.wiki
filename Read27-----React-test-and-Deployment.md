@@ -21,17 +21,17 @@ _* Ultimately, there's no right or wrong way to handle things like folder struct
 * If you don't need a class in your app (like for something without state)
 
 
-import React from "react";
-import Thing from "./thing.js";
-import "../styles/app.scss";
+`import React from "react";`
+`import Thing from "./thing.js";`
+`import "../styles/app.scss";`
 
-export default propr => {
-  return(
-    <>
-      <Thing />
-    </>
-  );
-};
+`export default propr => {`
+  `return(`
+    `<>`
+      `<Thing />`
+    `</>`
+  `);`
+`};`
 
 
 
@@ -46,15 +46,15 @@ export default propr => {
 * In that file...
 
 
-import Enzyme, {shallow, render, mount} from 'enzyme';
-import Adapter from 'enzyme-adapter-react-16';
+`import Enzyme, {shallow, render, mount} from 'enzyme';`
+`import Adapter from 'enzyme-adapter-react-16';`
 
-Enzyme.configure({adapter: new Adapter()});
+`Enzyme.configure({adapter: new Adapter()});`
 
-global.shallow = shallow;
-global.render = render;
-gloabl.mount = mount;
-global.rootDirectory = __dirname;
+`global.shallow = shallow;`
+`global.render = render;`
+`gloabl.mount = mount;`
+`global.rootDirectory = __dirname;`
 
 
 * The above code is required for EVERY react test you run. By putting everything in this specified folder, you don't need to add this in every test file
@@ -62,36 +62,36 @@ global.rootDirectory = __dirname;
 * Create a test file
 
 
-import React from 'react';
+`import React from 'react';`
 
-import renderer from 'react-test-renderer';
-import Thing from '../../../components/thing';
+`import renderer from 'react-test-renderer';`
+`import Thing from '../../../components/thing';`
 
-describe('<Thing/>', () => {
-  // This is a good first test since it helps you see that everything is wired correctly
-  it('is alive', () => {
-    expect(true).toBeTruthy();
-  });  
+`describe('<Thing/>', () => {`
+  `// This is a good first test since it helps you see that everything is wired correctly`
+  `it('is alive', () => {`
+    `expect(true).toBeTruthy();`
+  `});  `
 
-  it('is extra alive', () => {
-    let component = shallow(<Thing/>); // shallow doesn't let you interact
-    expect(component.find('span').exists()).toBeTruthy();
-  });
+  `it('is extra alive', () => {`
+    `let component = shallow(<Thing/>); // shallow doesn't let you interact`
+    `expect(component.find('span').exists()).toBeTruthy();`
+  `});`
 
-  it('is changes state on a click', () => {
-    let component = mount(<Thing/>); // mount lets you interact with it. It returns back a live component
-    let button = component.find('button');
-    button.simulate('click');
-    expect(component.state('stuff')).toBe(false);
-    expect(component.find('span').text()).toContain('false');
-  });
+  `it('is changes state on a click', () => {`
+    `let component = mount(<Thing/>); // mount lets you interact with it. It returns back a live component`
+    `let button = component.find('button');`
+    `button.simulate('click');`
+    `expect(component.state('stuff')).toBe(false);`
+    `expect(component.find('span').text()).toContain('false');`
+  `});`
 
-  // Snapshotting - this renders it and creates a file to compare to
-  it('renders correctly', () => {
-    const tree = renderer.create(<Thing/>).toJSON();
-    expect(tree).toMatchSnapshot();
-  });
-});
+  `// Snapshotting - this renders it and creates a file to compare to`
+  `it('renders correctly', () => {`
+    `const tree = renderer.create(<Thing/>).toJSON();`
+    `expect(tree).toMatchSnapshot();`
+  `});`
+`});`
 
 
 
